@@ -1,0 +1,185 @@
+{
+  "info": {
+    "_postman_id": "7733d484-b431-4755-9a33-209e76e0eb4f",
+    "name": "DUMMY JSON API's",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31338993",
+    "_collection_link": "https://go.postman.co/collection/31338993-7733d484-b431-4755-9a33-209e76e0eb4f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET Requests",
+      "item": [
+        {
+          "name": "GET all products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check status code is 200\", function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"Verify response is json\", function(){\r",
+                  "    pm.response.to.be.json;\r",
+                  "})\r",
+                  "\r",
+                  "let res = pm.response.json();\r",
+                  "\r",
+                  "let brand = res.products.filter(item => item.id % 2 === 0)\r",
+                  ".map(item => item.title);\r",
+                  "\r",
+                  "console.log(brand);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURLDummy}}/products",
+              "host": [
+                "{{baseURLDummy}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET single Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Verify status code matches 200\", function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"Verify response reflects correct product id\", function(){\r",
+                  "    pm.expect(pm.response.json().id).to.eql(14);\r",
+                  "})\r",
+                  "\r",
+                  "let res = pm.response.json();\r",
+                  "\r",
+                  "let dimensions = res.dimensions;\r",
+                  "\r",
+                  "console.log(dimensions);\r",
+                  "\r",
+                  "pm.test(\"Verify return policy is as expected\", function(){\r",
+                  "    pm.expect(res.returnPolicy).to.eql(\"60 days return policy\");\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"Store reviews for further maniplations\", function(){\r",
+                  "    pm.collectionVariables.set(\"reviews\", JSON.stringify(res.reviews));\r",
+                  "})\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURLDummy}}/products/14",
+              "host": [
+                "{{baseURLDummy}}"
+              ],
+              "path": [
+                "products",
+                "14"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search any product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Staus code verification matches 200\",function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURLDummy}}/products/search?q=Dog",
+              "host": [
+                "{{baseURLDummy}}"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Dog",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURLDummy",
+      "value": ""
+    },
+    {
+      "key": "reviews",
+      "value": ""
+    }
+  ]
+}
